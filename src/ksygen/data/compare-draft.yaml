@@ -1,0 +1,27 @@
+schema: ksygen-compare-draft/1
+# Names are globs matched against item ids. Lists are tried in order.
+key-fields:
+  - id
+  - "*_id"
+  - guid
+  - key
+  - name
+ignore-names:
+  - timestamp
+  - "*_time"
+  - "*_at"
+  - checksum
+  - crc*
+  - hash
+  - seed
+  - reserved*
+  - unused*
+time-names:
+  - "*_at"
+  - timestamp
+  - "*_time"
+hex-names:
+  - magic
+  - hash
+  - crc*
+  - checksum

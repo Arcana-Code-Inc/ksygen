@@ -1,0 +1,8 @@
+# Keep LF in the working tree on every platform: goldens are compared byte for byte.
+* text=auto eol=lf
+
+# Binary test data
+*.bin binary
+*.sav binary
+*.o binary
+*.obj binary

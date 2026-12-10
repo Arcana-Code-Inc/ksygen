@@ -1,0 +1,12 @@
+# Draft comparison settings by ksygen VERSION for shared.ksy. Review every "guessed" line.
+schema: arcanadiff-template-compare/1
+ignore:
+  - '**.updated_at'  # guessed: a time stamp
+  - $.hash  # guessed: the name matches "hash"
+display:
+  - path: '**.updated_at'
+    format: unixTime  # guessed: a time stamp
+  - path: '**.magic'
+    format: hex  # guessed: the name matches "magic"
+  - path: $.hash
+    format: hex  # guessed: the name matches "hash"

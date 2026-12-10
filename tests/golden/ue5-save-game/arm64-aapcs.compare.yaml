@@ -1,0 +1,10 @@
+# Draft comparison settings by ksygen VERSION for ue5-save-game.ksy. Review every "guessed" line.
+schema: arcanadiff-template-compare/1
+keys:
+  - path: $.loadout[*]
+    fields: [id.a, id.b, id.c, id.d]  # guessed: the items have "id"
+  - path: $.visited[*]
+    fields: [a, b, c, d]  # guessed: f_guid is a key type
+ignore:
+  - '**.pad_*'  # padding
+  - $.seed  # guessed: the name matches "seed"

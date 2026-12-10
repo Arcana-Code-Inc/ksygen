@@ -1,0 +1,6 @@
+schema: ksygen-target/1
+name: arm64-aapcs
+description: Clang and GCC on Linux, Android, and other arm64 systems (AAPCS64)
+triple: aarch64-unknown-linux-gnu
+clang-args: []
+stl: libstdc++

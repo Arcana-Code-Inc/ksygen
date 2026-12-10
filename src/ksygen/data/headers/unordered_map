@@ -1,0 +1,7 @@
+// ksygen built-in header: <unordered_map>, size-only stubs (see __ksygen_stl.h).
+#ifndef KSYGEN_UNORDERED_MAP
+#define KSYGEN_UNORDERED_MAP
+
+#include <__ksygen_stl.h>
+
+#endif

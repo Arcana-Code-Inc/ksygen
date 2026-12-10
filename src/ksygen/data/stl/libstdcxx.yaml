@@ -1,0 +1,39 @@
+# Sizes of standard library classes in GCC's libstdc++ on 64-bit targets (the C++11 ABI, the
+# default since GCC 5). One entry covers every set of template arguments that keeps the
+# default allocator, deleter, comparison, and hash.
+#
+# Measured with GCC 16.1 (libstdc++, x86_64); tools/check_stl.py checks them against the
+# libstdc++ of the installed GCC. The layouts, from the libstdc++ headers:
+#   basic_string            pointer, length, 16-byte local buffer (bits/basic_string.h)
+#   basic_string_view       length, pointer (string_view)
+#   vector                  three pointers (bits/stl_vector.h)
+#   vector<bool>            two bit iterators (16 each), end-of-storage pointer (bits/stl_bvector.h)
+#   deque                   map pointer, map size, two iterators (32 each) (bits/stl_deque.h)
+#   list                    header node (two pointers), size (bits/stl_list.h)
+#   map, set, multi*        comparison (padded), header node (color, three pointers), node count
+#                           (bits/stl_tree.h)
+#   unordered_*             buckets, bucket count, before-begin node, element count, rehash
+#                           policy (float, size), single bucket (bits/hashtable.h)
+#   unique_ptr              pointer (bits/unique_ptr.h)
+#   shared_ptr, weak_ptr    pointer, control block pointer (bits/shared_ptr_base.h)
+schema: ksygen-stl/1
+name: libstdc++
+pointer-bits: 64
+types:
+  std::basic_string: { size: 32, align: 8 }
+  std::basic_string_view: { size: 16, align: 8 }
+  std::vector: { size: 24, align: 8 }
+  std::vector<bool>: { size: 40, align: 8 }
+  std::deque: { size: 80, align: 8 }
+  std::list: { size: 24, align: 8 }
+  std::map: { size: 48, align: 8 }
+  std::multimap: { size: 48, align: 8 }
+  std::set: { size: 48, align: 8 }
+  std::multiset: { size: 48, align: 8 }
+  std::unordered_map: { size: 56, align: 8 }
+  std::unordered_multimap: { size: 56, align: 8 }
+  std::unordered_set: { size: 56, align: 8 }
+  std::unordered_multiset: { size: 56, align: 8 }
+  std::unique_ptr: { size: 8, align: 8 }
+  std::shared_ptr: { size: 16, align: 8 }
+  std::weak_ptr: { size: 16, align: 8 }

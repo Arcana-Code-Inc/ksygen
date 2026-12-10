@@ -1,0 +1,54 @@
+schema: ksygen-types/1
+name: game-types
+description: Types of an imaginary game engine, for the ksygen tests
+macros:
+  - PROPERTY(...)
+  - CLASS_BODY()
+macro-patterns:
+  - "[A-Z]+_API"
+types:
+  int32: { ksy: s4 }
+  uint8: { ksy: u1 }
+  uint16: { ksy: u2 }
+  engine::EntityId: { ksy: u8 }
+  Vec3:
+    fields:
+      - { name: X, ksy: f4 }
+      - { name: Y, ksy: f4 }
+      - { name: Z, ksy: f4 }
+    size: 12
+    align: 4
+  Bounds:
+    fields:
+      - { name: Min, type: Vec3 }
+      - { name: Max, type: Vec3 }
+    size: 24
+    align: 4
+  Guid:
+    fields:
+      - { name: A, ksy: u4 }
+      - { name: B, ksy: u4 }
+      - { name: C, ksy: u4 }
+      - { name: D, ksy: u4 }
+    size: 16
+    align: 4
+    key-candidate: true
+  Tag:
+    fields:
+      - { name: Index, ksy: u4 }
+      - { name: Number, ksy: u4 }
+    size: 12
+    align: 4
+    warn: Tag is an index into a name table; the text is not in the data
+  DynArray:
+    template-params: 2
+    opaque: { size: 16, align: 8 }
+    todo: DynArray holds a pointer and a count; the elements are elsewhere
+  FixedArray:
+    template-params: 3
+    array: { element-param: 0, count-param: 1 }
+  Color:
+    opaque: { size: 4, align: 1 }
+    declare: false
+    todo: Color is kept as bytes
+  ItemCount: { ksy: u2, declare: false }

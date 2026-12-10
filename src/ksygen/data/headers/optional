@@ -1,0 +1,15 @@
+// ksygen built-in header: std::optional (the value, then the flag, as the STLs lay it out).
+#ifndef KSYGEN_OPTIONAL
+#define KSYGEN_OPTIONAL
+
+#include <cstddef>
+
+namespace std {
+template <class T>
+struct optional {
+  T value;
+  bool has_value;
+};
+}  // namespace std
+
+#endif

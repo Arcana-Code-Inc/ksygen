@@ -1,0 +1,65 @@
+name: Release
+
+# A version tag (v0.1.0) builds the package and attaches it to a draft release on GitHub.
+# The release becomes visible when a maintainer publishes the draft. A manual run only builds.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: The tag is the version of the package
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        run: |
+          $line = Select-String -Path src\ksygen\__init__.py -Pattern '^__version__ = "(.+)"$'
+          $version = $line.Matches[0].Groups[1].Value
+          if ("v$version" -cne $env:GITHUB_REF_NAME) {
+            throw "The tag is $env:GITHUB_REF_NAME, but the package is $version"
+          }
+      - run: python -m pip install build
+      - run: python -m build
+      - name: Install the wheel into a fresh environment
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $PSNativeCommandUseErrorActionPreference = $true
+          python -m venv "$env:RUNNER_TEMP\pkg"
+          $wheel = Get-ChildItem dist\*.whl | Select-Object -First 1
+          & "$env:RUNNER_TEMP\pkg\Scripts\python.exe" -m pip install $wheel.FullName
+          & "$env:RUNNER_TEMP\pkg\Scripts\python.exe" tools\check_package.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  draft:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - name: Draft the release with the notes of the release commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git log -1 --format=%b > "$RUNNER_TEMP/notes.md"
+          gh release create "$GITHUB_REF_NAME" dist/* --draft --verify-tag \
+            --title "ksygen ${GITHUB_REF_NAME#v}" --notes-file "$RUNNER_TEMP/notes.md"

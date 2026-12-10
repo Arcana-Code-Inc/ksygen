@@ -1,0 +1,7 @@
+# Draft comparison settings by ksygen VERSION for compile-commands.ksy. Review every "guessed" line.
+schema: arcanadiff-template-compare/1
+ignore:
+  - '**.pad_*'  # padding
+display:
+  - path: $.header.magic
+    format: hex  # guessed: the name matches "magic"

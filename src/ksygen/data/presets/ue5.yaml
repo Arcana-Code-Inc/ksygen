@@ -1,0 +1,136 @@
+schema: ksygen-types/1
+name: ue5
+description: Unreal Engine 5 (large world coordinates)
+# Sizes, alignments, and member order were measured by compiling sizeof, alignof, and the member
+# declarations against the Unreal Engine 5.8.4 headers (Windows x64, game build). No engine source
+# is copied here. FName is 12 bytes in editor builds, which keep a display index; this preset uses
+# the 8-byte layout of game builds and warns on every use.
+macros:
+  - UCLASS(...)
+  - USTRUCT(...)
+  - UENUM(...)
+  - UPROPERTY(...)
+  - UFUNCTION(...)
+  - UMETA(...)
+  - GENERATED_BODY(...)
+  - GENERATED_USTRUCT_BODY(...)
+macro-patterns:
+  - "[A-Z0-9_]+_API"
+stub-includes:
+  - "*.generated.h"
+  - CoreMinimal.h
+types:
+  int8: { ksy: s1 }
+  int16: { ksy: s2 }
+  int32: { ksy: s4 }
+  int64: { ksy: s8 }
+  uint8: { ksy: u1 }
+  uint16: { ksy: u2 }
+  uint32: { ksy: u4 }
+  uint64: { ksy: u8 }
+
+  # Double-precision math types.
+  FVector:
+    fields: [{ name: X, ksy: f8 }, { name: Y, ksy: f8 }, { name: Z, ksy: f8 }]
+    size: 24
+    align: 8
+  FVector3d:
+    fields: [{ name: X, ksy: f8 }, { name: Y, ksy: f8 }, { name: Z, ksy: f8 }]
+    size: 24
+    align: 8
+  FVector2D:
+    fields: [{ name: X, ksy: f8 }, { name: Y, ksy: f8 }]
+    size: 16
+    align: 8
+  FVector4:
+    fields: [{ name: X, ksy: f8 }, { name: Y, ksy: f8 }, { name: Z, ksy: f8 }, { name: W, ksy: f8 }]
+    size: 32
+    align: 16
+  FRotator:
+    fields: [{ name: Pitch, ksy: f8 }, { name: Yaw, ksy: f8 }, { name: Roll, ksy: f8 }]
+    size: 24
+    align: 8
+  FQuat:
+    fields: [{ name: X, ksy: f8 }, { name: Y, ksy: f8 }, { name: Z, ksy: f8 }, { name: W, ksy: f8 }]
+    size: 32
+    align: 16
+  FTransform:
+    opaque: { size: 96, align: 16 }
+    todo: FTransform holds rotation, translation, and scale as vector registers of four doubles
+
+  # Single-precision math types.
+  FVector3f:
+    fields: [{ name: X, ksy: f4 }, { name: Y, ksy: f4 }, { name: Z, ksy: f4 }]
+    size: 12
+    align: 4
+  FVector2f:
+    fields: [{ name: X, ksy: f4 }, { name: Y, ksy: f4 }]
+    size: 8
+    align: 4
+  FVector4f:
+    fields: [{ name: X, ksy: f4 }, { name: Y, ksy: f4 }, { name: Z, ksy: f4 }, { name: W, ksy: f4 }]
+    size: 16
+    align: 16
+  FRotator3f:
+    fields: [{ name: Pitch, ksy: f4 }, { name: Yaw, ksy: f4 }, { name: Roll, ksy: f4 }]
+    size: 12
+    align: 4
+  FQuat4f:
+    fields: [{ name: X, ksy: f4 }, { name: Y, ksy: f4 }, { name: Z, ksy: f4 }, { name: W, ksy: f4 }]
+    size: 16
+    align: 16
+  FTransform3f:
+    opaque: { size: 48, align: 16 }
+    todo: FTransform3f holds rotation, translation, and scale as vector registers of four floats
+
+  # Integer points and colors.
+  FIntPoint:
+    fields: [{ name: X, ksy: s4 }, { name: Y, ksy: s4 }]
+    size: 8
+    align: 4
+  FIntVector:
+    fields: [{ name: X, ksy: s4 }, { name: Y, ksy: s4 }, { name: Z, ksy: s4 }]
+    size: 12
+    align: 4
+  FColor:  # memory order on little-endian targets
+    fields: [{ name: B, ksy: u1 }, { name: G, ksy: u1 }, { name: R, ksy: u1 }, { name: A, ksy: u1 }]
+    size: 4
+    align: 4
+  FLinearColor:
+    fields: [{ name: R, ksy: f4 }, { name: G, ksy: f4 }, { name: B, ksy: f4 }, { name: A, ksy: f4 }]
+    size: 16
+    align: 4
+
+  # Identifiers.
+  FGuid:
+    fields: [{ name: A, ksy: u4 }, { name: B, ksy: u4 }, { name: C, ksy: u4 }, { name: D, ksy: u4 }]
+    size: 16
+    align: 4
+    key-candidate: true
+  FName:
+    fields: [{ name: ComparisonIndex, ksy: u4 }, { name: Number, ksy: u4 }]
+    size: 8
+    align: 4
+    warn: >-
+      FName holds indexes into the name table of the running process, not the string; editor
+      builds add a display index (12 bytes)
+
+  # Containers. Each holds pointers and counts; the elements are elsewhere in memory.
+  FString:
+    opaque: { size: 16, align: 8 }
+    todo: FString holds a pointer to the characters and a count
+  TArray:
+    template-params: 2
+    opaque: { size: 16, align: 8 }
+    todo: TArray holds a pointer to the elements and a count
+  TMap:
+    template-params: 4
+    opaque: { size: 80, align: 8 }
+    todo: TMap holds a sparse array of pairs and a hash, with pointers to the elements
+  TSet:
+    template-params: 3
+    opaque: { size: 80, align: 8 }
+    todo: TSet holds a sparse array of elements and a hash, with pointers to the elements
+  TStaticArray:
+    template-params: 3
+    array: { element-param: 0, count-param: 1 }

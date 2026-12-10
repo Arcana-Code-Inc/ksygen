@@ -1,0 +1,15 @@
+// ksygen built-in header.
+#ifndef KSYGEN_CSTDDEF
+#define KSYGEN_CSTDDEF
+
+#include <stddef.h>
+
+namespace std {
+using ::size_t;
+using ::ptrdiff_t;
+using ::max_align_t;
+using ::nullptr_t;
+enum class byte : unsigned char {};
+}  // namespace std
+
+#endif

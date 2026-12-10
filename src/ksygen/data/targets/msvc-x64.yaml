@@ -1,0 +1,8 @@
+schema: ksygen-target/1
+name: msvc-x64
+description: MSVC on Windows x64
+triple: x86_64-pc-windows-msvc
+# Fix _MSC_VER (1950, Visual Studio 2026) so that it does not come from the Visual Studio
+# installed on the machine. Override with --clang-arg -fms-compatibility-version=<v>.
+clang-args: [-fms-compatibility-version=19.50]
+stl: msvc

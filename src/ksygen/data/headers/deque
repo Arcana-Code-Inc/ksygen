@@ -1,0 +1,7 @@
+// ksygen built-in header: <deque>, size-only stubs (see __ksygen_stl.h).
+#ifndef KSYGEN_DEQUE
+#define KSYGEN_DEQUE
+
+#include <__ksygen_stl.h>
+
+#endif

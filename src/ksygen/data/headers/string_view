@@ -1,0 +1,7 @@
+// ksygen built-in header: <string_view>, size-only stubs (see __ksygen_stl.h).
+#ifndef KSYGEN_STRING_VIEW
+#define KSYGEN_STRING_VIEW
+
+#include <__ksygen_stl.h>
+
+#endif

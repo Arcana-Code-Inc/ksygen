@@ -1,0 +1,20 @@
+[
+  {
+    "directory": "intermediate",
+    "file": "../src/other.cpp",
+    "command": "clang++ -I../wrong -DSLOT_COUNT=1 -std=c++17 -c ../src/other.cpp"
+  },
+  {
+    "directory": "intermediate",
+    "file": "../src/save.cpp",
+    "arguments": [
+      "cl.exe", "/nologo", "/I../include", "/D", "SLOT_COUNT=4", "@save.rsp",
+      "/std:c++20", "/arch:AVX2", "--target=i686-pc-windows-msvc", "/c", "../src/save.cpp"
+    ]
+  },
+  {
+    "directory": "intermediate",
+    "file": "../tools/tool.cpp",
+    "command": "g++ -m32 -DSLOT_COUNT=2 -c ../tools/tool.cpp"
+  }
+]

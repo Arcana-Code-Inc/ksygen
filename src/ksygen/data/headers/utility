@@ -1,0 +1,15 @@
+// ksygen built-in header: std::pair (a real template).
+#ifndef KSYGEN_UTILITY
+#define KSYGEN_UTILITY
+
+#include <cstddef>
+
+namespace std {
+template <class T1, class T2>
+struct pair {
+  T1 first;
+  T2 second;
+};
+}  // namespace std
+
+#endif

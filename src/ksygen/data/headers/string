@@ -1,0 +1,7 @@
+// ksygen built-in header: <string>, size-only stubs (see __ksygen_stl.h).
+#ifndef KSYGEN_STRING
+#define KSYGEN_STRING
+
+#include <__ksygen_stl.h>
+
+#endif

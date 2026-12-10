@@ -1,0 +1,7 @@
+// ksygen built-in header: <vector>, size-only stubs (see __ksygen_stl.h).
+#ifndef KSYGEN_VECTOR
+#define KSYGEN_VECTOR
+
+#include <__ksygen_stl.h>
+
+#endif

@@ -1,0 +1,10 @@
+# Draft comparison settings by ksygen VERSION for tree.ksy. Review every "guessed" line.
+schema: arcanadiff-template-compare/1
+keys:
+  - path: '**.children[*]'
+    fields: [node_id]  # guessed: the items have "node_id"
+ignore:
+  - '**.saved_at'  # guessed: a time stamp
+display:
+  - path: '**.saved_at'
+    format: unixTime  # guessed: a time stamp

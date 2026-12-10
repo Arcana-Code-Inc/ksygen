@@ -1,0 +1,65 @@
+# Golden cases: fixture folder -> headers, root type, and extra options.
+# Each case runs on every bundled target; the expected output is tests/golden/<case>/<target>.ksy.
+spec-example:
+  headers: [save.h]
+  root: SaveData
+  output: save_data.ksy
+basic-types:
+  headers: [types.h]
+  root: BasicTypes
+arrays-and-strings:
+  headers: [arrays.h]
+  root: Arrays
+enums:
+  headers: [enums.h]
+  root: Inventory
+nested-records:
+  headers: [nested.h]
+  root: game::Actor
+std-templates:
+  headers: [templates.h]
+  root: Templates
+naming:
+  headers: [naming.h]
+  root: HTTPServerState
+c-header:
+  headers: [legacy.h]
+  root: Shape
+  args: [--std, c11]
+bitfield-mixed-types:
+  headers: [bitfields.h]
+  root: Flags
+  args: [--types, F]
+inheritance:
+  headers: [classes.h]
+  root: World
+  args: [--types, Templated]
+pragma-pack:
+  headers: [packed.h]
+  root: Container
+alignas:
+  headers: [aligned.h]
+  root: Root
+unions-and-pointers:
+  headers: [unions.h]
+  root: Record
+  args: [--types, Packet]
+special-types:
+  headers: [special.h]
+  root: Special
+stl-containers:
+  headers: [containers.h]
+  root: Inventory
+  args: [--types, Journal]
+type-map:
+  headers: [game.h]
+  root: game::SaveSlot
+  args: [--map, types.yaml]
+compile-commands:
+  headers: [src/save.h]
+  root: SaveData
+  args: [--compile-commands, compile_commands.json]
+ue5-save-game:
+  headers: [PlayerSave.h]
+  root: FPlayerSave
+  args: [--preset, ue5]

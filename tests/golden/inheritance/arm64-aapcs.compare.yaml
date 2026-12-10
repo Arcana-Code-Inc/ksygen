@@ -1,0 +1,7 @@
+# Draft comparison settings by ksygen VERSION for inheritance.ksy. Review every "guessed" line.
+schema: arcanadiff-template-compare/1
+ignore:
+  - '**.pad_*'  # padding
+  - $.npc.vptr  # the virtual-table pointer
+  - $.shape.vptr  # the virtual-table pointer
+  - $.scripted.vptr  # the virtual-table pointer

@@ -1,0 +1,7 @@
+// ksygen built-in header: <map>, size-only stubs (see __ksygen_stl.h).
+#ifndef KSYGEN_MAP
+#define KSYGEN_MAP
+
+#include <__ksygen_stl.h>
+
+#endif

@@ -1,0 +1,7 @@
+// ksygen built-in header: <unordered_set>, size-only stubs (see __ksygen_stl.h).
+#ifndef KSYGEN_UNORDERED_SET
+#define KSYGEN_UNORDERED_SET
+
+#include <__ksygen_stl.h>
+
+#endif

@@ -1,0 +1,37 @@
+# Sizes of standard library classes in the MSVC STL on 64-bit targets, for release builds
+# (_ITERATOR_DEBUG_LEVEL 0: debug builds add a pointer to most containers). One entry covers
+# every set of template arguments that keeps the default allocator, deleter, and comparison.
+#
+# Measured with MSVC 19.50 (Visual Studio 2026); tools/check_stl.py checks them against the
+# STL of the installed Visual Studio.
+#   basic_string            buffer-or-pointer union (16), size, capacity
+#   basic_string_view       pointer, size
+#   vector                  three pointers
+#   vector<bool>            vector of words (24), size in bits
+#   deque                   map pointer, map size, offset, size
+#   list                    head node pointer, size
+#   map, set, multi*        head node pointer, size
+#   unordered_*             max bucket size (padded), list (16), bucket vector (24), mask, max index
+#   unique_ptr              pointer
+#   shared_ptr, weak_ptr    pointer, control block pointer
+schema: ksygen-stl/1
+name: msvc
+pointer-bits: 64
+types:
+  std::basic_string: { size: 32, align: 8 }
+  std::basic_string_view: { size: 16, align: 8 }
+  std::vector: { size: 24, align: 8 }
+  std::vector<bool>: { size: 32, align: 8 }
+  std::deque: { size: 40, align: 8 }
+  std::list: { size: 16, align: 8 }
+  std::map: { size: 16, align: 8 }
+  std::multimap: { size: 16, align: 8 }
+  std::set: { size: 16, align: 8 }
+  std::multiset: { size: 16, align: 8 }
+  std::unordered_map: { size: 64, align: 8 }
+  std::unordered_multimap: { size: 64, align: 8 }
+  std::unordered_set: { size: 64, align: 8 }
+  std::unordered_multiset: { size: 64, align: 8 }
+  std::unique_ptr: { size: 8, align: 8 }
+  std::shared_ptr: { size: 16, align: 8 }
+  std::weak_ptr: { size: 16, align: 8 }

@@ -1,0 +1,27 @@
+# Local files
+/.local/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Generated during harness and Kaitai runs
+/out/
+*.obj
+*.o
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

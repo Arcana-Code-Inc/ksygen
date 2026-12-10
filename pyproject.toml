@@ -1,0 +1,105 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ksygen"
+dynamic = ["version"]
+description = "Write Kaitai Struct templates (.ksy) from C/C++ headers, with exact layouts for a chosen compiler target"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Arcana Code Inc." }]
+requires-python = ">=3.11"
+dependencies = [
+    "libclang>=18.1.1,<19",
+    "PyYAML>=6.0",
+]
+keywords = ["kaitai", "ksy", "binary", "struct", "layout", "clang", "save data"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: C",
+    "Programming Language :: C++",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Code Generators",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+dev = [
+    "build>=1.2",
+    "kaitaistruct>=0.11",
+    "mypy>=1.10",
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "types-PyYAML>=6.0",
+]
+
+[project.urls]
+Repository = "https://github.com/Arcana-Code-Inc/ksygen"
+Documentation = "https://github.com/Arcana-Code-Inc/ksygen/tree/main/docs"
+Changelog = "https://github.com/Arcana-Code-Inc/ksygen/blob/main/CHANGELOG.md"
+Issues = "https://github.com/Arcana-Code-Inc/ksygen/issues"
+
+[project.scripts]
+ksygen = "ksygen.cli:main"
+
+[tool.hatch.version]
+path = "src/ksygen/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ksygen"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/tests",
+    "/tools",
+    "/docs",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/CONTRIBUTING.md",
+    "/LICENSE",
+    "/pyproject.toml",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests", "tools"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PL", "C4", "PIE", "RET"]
+ignore = [
+    "PLR0911",  # too many return statements
+    "PLR0912",  # too many branches
+    "PLR0913",  # too many arguments
+    "PLR0915",  # too many statements
+    "PLR2004",  # magic values
+    "RUF071",   # os.path.commonprefix is wanted: prefixes are compared character by character
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["PLC0415"]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+mypy_path = ["src", "tools"]
+packages = ["ksygen"]
+warn_unreachable = true
+
+[[tool.mypy.overrides]]
+module = ["clang", "clang.*", "kaitaistruct"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "libclang: needs the libclang package",
+]

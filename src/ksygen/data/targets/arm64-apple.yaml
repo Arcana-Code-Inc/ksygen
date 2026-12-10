@@ -1,0 +1,6 @@
+schema: ksygen-target/1
+name: arm64-apple
+description: Clang on macOS and iOS arm64
+triple: arm64-apple-darwin
+clang-args: []
+stl: libc++

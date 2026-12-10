@@ -1,0 +1,4 @@
+# Draft comparison settings by ksygen VERSION for c-header.ksy. Review every "guessed" line.
+schema: arcanadiff-template-compare/1
+ignore:
+  - '**.pad_*'  # padding

@@ -1,0 +1,8 @@
+# Draft comparison settings by ksygen VERSION for naming.ksy. Review every "guessed" line.
+schema: arcanadiff-template-compare/1
+ignore:
+  - '**.pad_*'  # padding
+  - $.last_seen_at  # guessed: a time stamp
+display:
+  - path: $.last_seen_at
+    format: unixTime  # guessed: a time stamp

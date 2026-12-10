@@ -1,0 +1,11 @@
+# Draft comparison settings by ksygen VERSION for type-map.ksy. Review every "guessed" line.
+schema: arcanadiff-template-compare/1
+keys:
+  - path: $.hotbar[*]
+    fields: [id.a, id.b, id.c, id.d]  # guessed: the items have "id"
+ignore:
+  - '**.pad_*'  # padding
+  - $.checksum  # guessed: the name matches "checksum"
+display:
+  - path: $.checksum
+    format: hex  # guessed: the name matches "checksum"

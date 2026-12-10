@@ -1,0 +1,2 @@
+// ksygen built-in header. char16_t and char32_t are keywords in C++.
+#include <uchar.h>

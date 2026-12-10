@@ -1,0 +1,39 @@
+# Sizes of standard library classes in LLVM's libc++ on 64-bit targets (the stable ABI, used
+# on Apple platforms, Android, and Linux with -stdlib=libc++). One entry covers every set of
+# template arguments that keeps the default allocator, deleter, comparison, and hash.
+#
+# Checked with the libc++ of Clang 21.1 (Ubuntu); tools/check_stl.py checks them against the
+# libc++ of the installed Clang. The layouts, from the libc++ headers:
+#   basic_string            long form: capacity, size, pointer; short form: 23 chars and a size
+#                           (string)
+#   basic_string_view       pointer, size (string_view)
+#   vector                  three pointers (__vector/vector.h)
+#   vector<bool>            pointer, size, capacity (__vector/vector_bool.h)
+#   deque                   map buffer (four pointers), start, size (deque)
+#   list                    end node (two pointers), size (list)
+#   map, set, multi*        begin node pointer, end node (one pointer), size (__tree)
+#   unordered_*             bucket list (pointer, count), first node pointer, size, max load
+#                           factor (float, padded) (__hash_table)
+#   unique_ptr              pointer (__memory/unique_ptr.h)
+#   shared_ptr, weak_ptr    pointer, control block pointer (__memory/shared_ptr.h)
+schema: ksygen-stl/1
+name: libc++
+pointer-bits: 64
+types:
+  std::basic_string: { size: 24, align: 8 }
+  std::basic_string_view: { size: 16, align: 8 }
+  std::vector: { size: 24, align: 8 }
+  std::vector<bool>: { size: 24, align: 8 }
+  std::deque: { size: 48, align: 8 }
+  std::list: { size: 24, align: 8 }
+  std::map: { size: 24, align: 8 }
+  std::multimap: { size: 24, align: 8 }
+  std::set: { size: 24, align: 8 }
+  std::multiset: { size: 24, align: 8 }
+  std::unordered_map: { size: 40, align: 8 }
+  std::unordered_multimap: { size: 40, align: 8 }
+  std::unordered_set: { size: 40, align: 8 }
+  std::unordered_multiset: { size: 40, align: 8 }
+  std::unique_ptr: { size: 8, align: 8 }
+  std::shared_ptr: { size: 16, align: 8 }
+  std::weak_ptr: { size: 16, align: 8 }

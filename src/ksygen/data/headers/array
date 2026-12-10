@@ -1,0 +1,18 @@
+// ksygen built-in header: std::array (a real template).
+#ifndef KSYGEN_ARRAY
+#define KSYGEN_ARRAY
+
+#include <cstddef>
+
+namespace std {
+template <class T, size_t N>
+struct array {
+  T _Elems[N];
+
+  constexpr T &operator[](size_t i) { return _Elems[i]; }
+  constexpr const T &operator[](size_t i) const { return _Elems[i]; }
+  static constexpr size_t size() { return N; }
+};
+}  // namespace std
+
+#endif

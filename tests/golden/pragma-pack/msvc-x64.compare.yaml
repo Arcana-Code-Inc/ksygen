@@ -1,0 +1,8 @@
+# Draft comparison settings by ksygen VERSION for pragma-pack.ksy. Review every "guessed" line.
+schema: arcanadiff-template-compare/1
+ignore:
+  - $.header.crc  # guessed: the name matches "crc*"
+  - '**.pad_*'  # padding
+display:
+  - path: $.header.crc
+    format: hex  # guessed: the name matches "crc*"

@@ -1,0 +1,15 @@
+# Draft comparison settings by ksygen VERSION for save_data.ksy. Review every "guessed" line.
+schema: arcanadiff-template-compare/1
+keys:
+  - path: $.slots[*]
+    fields: [name]  # guessed: the items have "name"
+  - path: $.slots[*].items[*]
+    fields: [id]  # guessed: the items have "id"
+ignore:
+  - '**.pad_*'  # padding
+  - $.header.saved_at  # guessed: a time stamp
+display:
+  - path: $.header.magic
+    format: hex  # guessed: the name matches "magic"
+  - path: $.header.saved_at
+    format: unixTime  # guessed: a time stamp

@@ -1,0 +1,9 @@
+# Draft comparison settings by ksygen VERSION for unions-and-pointers.ksy. Review every "guessed" line.
+schema: arcanadiff-template-compare/1
+ignore:
+  - '**.pad_*'  # padding
+  - $.next  # a pointer
+  - $.name  # a pointer
+  - $.ref  # a pointer
+  - $.callback  # a pointer
+  - $.table  # a pointer

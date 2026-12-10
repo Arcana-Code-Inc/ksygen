@@ -1,0 +1,25 @@
+# Draft comparison settings by ksygen VERSION for scoped.ksy. Review every "guessed" line.
+schema: arcanadiff-template-compare/1
+keys:
+  - path: $.entries[*]
+    fields: [entry_id]  # guessed: the items have "entry_id"
+ignore:
+  - $.header.created_at  # guessed: a time stamp
+  - $.header.timestamp  # guessed: a time stamp
+  - $.header.crc32  # guessed: the name matches "crc*"
+  - $.entries[*].reserved  # guessed: the name matches "reserved*"
+  - $.trailer.hash  # guessed: the name matches "hash"
+  - $.trailer.checksum  # guessed: the name matches "checksum"
+tolerance:
+  - path: $.samples[*]
+    absolute: 0.5
+display:
+  - path: $.header.perms
+    format: flags  # guessed: permission has only bit values
+    enum: header::permission
+  - path: $.header.created_at
+    format: unixTime  # guessed: a time stamp
+  - path: $.header.crc32
+    format: hex  # guessed: the name matches "crc*"
+  - path: $.trailer.checksum
+    format: hex  # guessed: the name matches "checksum"
